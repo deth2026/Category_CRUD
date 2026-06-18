@@ -13,7 +13,6 @@ export default defineConfig({
     }
   },
   build: {
-    outDir: '../backend/public',
-    emptyOutDir: false
+    outDir: 'dist',
   }
 })

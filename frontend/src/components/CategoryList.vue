@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import { apiFetch } from '../api'
 
 const categories = ref([])
 const loading = ref(true)
@@ -13,13 +14,7 @@ const fetchCategories = async () => {
   try {
     loading.value = true
     error.value = null
-    const response = await fetch('/api/categories', {
-      headers: { 'Accept': 'application/json' }
-    })
-    if (!response.ok) {
-      throw new Error('Failed to fetch categories')
-    }
-    categories.value = await response.json()
+    categories.value = await apiFetch('/api/categories')
   } catch (e) {
     error.value = e.message
   } finally {
@@ -32,13 +27,9 @@ onMounted(fetchCategories)
 const deleteCategory = async (id) => {
   if (!confirm('Are you sure you want to delete this category?')) return
   try {
-    const response = await fetch(`/api/categories/${id}`, {
-      method: 'DELETE',
-      headers: { 'Accept': 'application/json' }
+    await apiFetch(`/api/categories/${id}`, {
+      method: 'DELETE'
     })
-    if (!response.ok) {
-      throw new Error('Failed to delete')
-    }
     await fetchCategories()
   } catch (e) {
     error.value = e.message
@@ -60,20 +51,14 @@ const cancelEdit = () => {
 const updateCategory = async () => {
   try {
     editLoading.value = true
-    const response = await fetch(`/api/categories/${editingId.value}`, {
+    await apiFetch(`/api/categories/${editingId.value}`, {
       method: 'PUT',
-      headers: { 
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: editName.value,
         description: editDescription.value
       })
     })
-    if (!response.ok) {
-      throw new Error('Failed to update')
-    }
     cancelEdit()
     await fetchCategories()
   } catch (e) {

@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { apiFetch } from '../api'
 
 const emit = defineEmits(['category-added'])
 const name = ref('')
@@ -10,21 +11,14 @@ const loading = ref(false)
 const submit = async () => {
   try {
     loading.value = true
-    const response = await fetch('/api/categories', {
+    await apiFetch('/api/categories', {
       method: 'POST',
-      headers: { 
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: name.value,
         description: description.value
       })
     })
-    if (!response.ok) {
-      const text = await response.text()
-      throw new Error(text || 'Failed to add category')
-    }
     name.value = ''
     description.value = ''
     error.value = null
