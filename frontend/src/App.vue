@@ -10,10 +10,10 @@ const refresh = () => {
 </script>
 
 <template>
-  <div class="min-vh-100" style="background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%);">
-    <nav class="navbar navbar-expand-lg mb-4" style="background: linear-gradient(90deg, #2196f3 0%, #03a9f4 100%);">
+  <div class="min-vh-100">
+    <nav class="app-navbar">
       <div class="container">
-        <span class="navbar-brand text-white fw-bold fs-3">📁 Category Manager</span>
+        <span class="navbar-brand">📁 Category Manager</span>
       </div>
     </nav>
     

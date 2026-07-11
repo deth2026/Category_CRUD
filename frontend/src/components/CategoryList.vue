@@ -70,29 +70,29 @@ const updateCategory = async () => {
 </script>
 
 <template>
-  <div class="card border-0 shadow-lg" style="background: linear-gradient(180deg, #e1f5fe 0%, #ffffff 100%);">
-    <div class="card-header border-0 py-3" style="background: linear-gradient(90deg, #0288d1 0%, #03a9f4 100%);">
-      <h5 class="mb-0 text-white d-flex align-items-center">
+  <div class="card" style="background: linear-gradient(180deg, #e1f5fe 0%, #ffffff 100%);">
+    <div class="card-header py-3" style="background: linear-gradient(90deg, #0288d1 0%, #03a9f4 100%);">
+      <h5 class="mb-0 d-flex align-items-center" style="color: #fff;">
         <span class="me-2">📋</span> All Categories
-        <span v-if="!loading && !error" class="badge bg-white text-primary ms-2">{{ categories.length }}</span>
+        <span v-if="!loading && !error" class="badge bg-white ms-2">{{ categories.length }}</span>
       </h5>
     </div>
     <div class="card-body">
       <div v-if="loading" class="text-center py-5">
-        <div class="spinner-border text-info" style="width: 3rem; height: 3rem;" role="status">
-          <span class="visually-hidden">Loading...</span>
+        <div class="spinner spinner-lg" style="color: #0dcaf0;" role="status">
+          <span class="sr-only">Loading...</span>
         </div>
         <p class="mt-3 text-muted">Loading categories...</p>
       </div>
       <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
       <div v-else-if="categories.length === 0" class="text-center py-5">
-        <div class="display-1 text-info mb-3">📝</div>
+        <div class="empty-state-icon">📝</div>
         <h5 class="text-muted">No categories yet!</h5>
         <p class="text-muted">Add your first category using the form</p>
       </div>
       <div v-else class="row g-3">
         <div v-for="category in categories" :key="category.id" class="col-12">
-          <div class="card h-100 border-0" style="background: rgba(179, 229, 255, 0.15); transition: all 0.3s;">
+          <div class="category-card">
             <div class="card-body">
               <div v-if="editingId !== category.id">
                 <div class="d-flex justify-content-between align-items-start">
@@ -112,14 +112,12 @@ const updateCategory = async () => {
               </div>
               <div v-else>
                 <div class="mb-3">
-                  <input v-model="editName" class="form-control form-control-lg mb-2" 
-                         style="border: 2px solid #03a9f4;" placeholder="Category name" />
-                  <textarea v-model="editDescription" class="form-control" rows="2" 
-                            style="border: 2px solid #03a9f4;" placeholder="Description"></textarea>
+                  <input v-model="editName" class="form-input form-input-lg mb-2" placeholder="Category name" />
+                  <textarea v-model="editDescription" class="form-input" rows="2" placeholder="Description"></textarea>
                 </div>
                 <div class="d-flex gap-2">
-                  <button @click="updateCategory" class="btn btn-info text-white" :disabled="editLoading">
-                    <span v-if="editLoading" class="spinner-border spinner-border-sm me-1"></span>
+                  <button @click="updateCategory" class="btn btn-info" :disabled="editLoading">
+                    <span v-if="editLoading" class="spinner spinner-sm me-1"></span>
                     Save Changes
                   </button>
                   <button @click="cancelEdit" class="btn btn-outline-secondary">Cancel</button>
